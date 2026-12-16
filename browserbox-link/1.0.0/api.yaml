@@ -1,0 +1,36 @@
+---
+app_version: 1.0.0
+name: BrowserBox Link
+description: Builds a link that opens a suspicious address in your team's own BrowserBox (commercial software, licence required). Never fetches either address.
+tags:
+  - Security
+  - Browser isolation
+categories:
+  - Network
+contact_info:
+  name: DOSAYGO Sales
+  url: https://browserbox.io
+  email: sales@dosaygo.com
+authentication:
+  required: true
+  parameters:
+    - name: login_link
+      description: Your BrowserBox login link. It carries access to that browser session.
+      example: "https://browserbox.example.com:9999/login?token=..."
+      required: true
+      schema:
+        type: string
+actions:
+  - name: open_in_browserbox
+    description: Returns the BrowserBox login link with the suspicious address added as the documented url= parameter. The result carries access to your BrowserBox session. Nothing is fetched.
+    parameters:
+      - name: suspicious_url
+        description: The http or https address to open inside BrowserBox
+        required: true
+        multiline: false
+        example: "https://example.com/path?a=1&b=2#frag"
+        schema:
+          type: string
+    returns:
+      schema:
+        type: string
